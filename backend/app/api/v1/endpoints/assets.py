@@ -87,9 +87,9 @@ async def list_assets(
     max_risk_score: Optional[float] = None,
     tags: Optional[str] = None,
     sort_by: str = Query(
-        "risk_score", enum=["risk_score", "name", "created_at", "last_seen"]
+        "risk_score", pattern=r"^(risk_score|name|created_at|last_seen)$"
     ),
-    sort_order: str = Query("desc", enum=["asc", "desc"]),
+    sort_order: str = Query("desc", pattern=r"^(asc|desc)$"),
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):

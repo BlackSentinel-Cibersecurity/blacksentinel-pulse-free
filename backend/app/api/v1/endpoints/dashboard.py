@@ -360,9 +360,9 @@ async def get_realtime_data(
 
     cached = await cache.get(key)
     if cached:
-        import orjson
+        from app.core import jsonutil
 
-        return orjson.loads(cached)
+        return jsonutil.loads(cached)
 
     return {
         "status": "no_data",

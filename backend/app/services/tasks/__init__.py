@@ -117,7 +117,7 @@ def run_discovery_task(
     import asyncio
 
     async def _run():
-        import orjson
+        from app.core import jsonutil
         from app.core.cache import cache
         from app.services.discovery.domain_scanner import DomainDiscoveryEngine
         from app.services.discovery.network_scanner import NetworkDiscoveryEngine
@@ -138,7 +138,7 @@ def run_discovery_task(
         try:
             await cache.set(
                 f"discovery:{discovery_id}:status",
-                orjson.dumps(
+                jsonutil.dumps(
                     {
                         "discovery_id": discovery_id,
                         "status": "running",
@@ -147,14 +147,14 @@ def run_discovery_task(
                         "started_at": datetime.utcnow().isoformat(),
                         "current_phase": "Initializing discovery engine",
                     }
-                ).decode(),
+                ),
             )
 
             result = await engine.run(target, **options)
 
             await cache.set(
                 f"discovery:{discovery_id}:status",
-                orjson.dumps(
+                jsonutil.dumps(
                     {
                         "discovery_id": discovery_id,
                         "status": "completed",
@@ -164,25 +164,25 @@ def run_discovery_task(
                         "completed_at": datetime.utcnow().isoformat(),
                         "current_phase": "Discovery complete",
                     }
-                ).decode(),
+                ),
             )
 
             await cache.set(
                 f"discovery:{discovery_id}:results",
-                orjson.dumps(result).decode(),
+                jsonutil.dumps(result),
                 ttl=3600,
             )
 
         except Exception as e:
             await cache.set(
                 f"discovery:{discovery_id}:status",
-                orjson.dumps(
+                jsonutil.dumps(
                     {
                         "discovery_id": discovery_id,
                         "status": "failed",
                         "error": str(e),
                     }
-                ).decode(),
+                ),
             )
 
     asyncio.run(_run())
