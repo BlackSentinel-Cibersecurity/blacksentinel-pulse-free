@@ -118,11 +118,11 @@ async def get_discovery_status(
     """Get the status of a running discovery."""
     try:
         from app.core.cache import cache
-        import orjson
+        from app.core import jsonutil
 
         cached = await cache.get(f"discovery:{discovery_id}:status")
         if cached:
-            return orjson.loads(cached)
+            return jsonutil.loads(cached)
     except Exception:
         pass
 
@@ -137,11 +137,11 @@ async def get_discovery_results(
     """Get results of a completed discovery."""
     try:
         from app.core.cache import cache
-        import orjson
+        from app.core import jsonutil
 
         cached = await cache.get(f"discovery:{discovery_id}:results")
         if cached:
-            return orjson.loads(cached)
+            return jsonutil.loads(cached)
     except Exception:
         pass
 
