@@ -89,5 +89,8 @@ async def get_neo4j():
 
 async def init_db():
     """Initialize database tables."""
+    # Every table must be known before creating them, or foreign keys fail.
+    import app.models  # noqa: F401
+
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
