@@ -3,6 +3,8 @@ import qrcode
 import io
 import base64
 
+from qrcode.image.pure import PyPNGImage
+
 
 class TOTPService:
     """TOTP-based 2FA service compatible with Google Authenticator and similar apps."""
@@ -23,12 +25,12 @@ class TOTPService:
         secret: str, email: str, issuer: str = "BlackSentinel Pulse"
     ) -> str:
         uri = TOTPService.get_provisioning_uri(secret, email, issuer)
-        qr = qrcode.QRCode(version=1, box_size=10, border=5)
+        qr = qrcode.QRCode(version=1, box_size=10, border=5, image_factory=PyPNGImage)
         qr.add_data(uri)
         qr.make(fit=True)
-        img = qr.make_image(fill_color="black", back_color="white")
+        img = qr.make_image()
         buffer = io.BytesIO()
-        img.save(buffer, format="PNG")
+        img.save(buffer)
         buffer.seek(0)
         img_base64 = base64.b64encode(buffer.getvalue()).decode()
         return f"data:image/png;base64,{img_base64}"

@@ -14,7 +14,8 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'http://localhost:8000',
-        changeOrigin: true,
+        // Keep the browser's address: the API's redirects must stay on this origin.
+        changeOrigin: false,
       },
       '/ws': {
         target: 'ws://localhost:8000',
