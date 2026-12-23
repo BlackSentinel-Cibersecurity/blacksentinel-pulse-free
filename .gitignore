@@ -17,3 +17,9 @@ venv/
 .env.development
 .env.local
 ._*
+
+# Local SQLite databases (the backend creates one when PostgreSQL is not running)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
